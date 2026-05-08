@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A2540"/>
+      <stop offset="1" stop-color="#1F2937"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="55%" cy="20%" r="70%">
+      <stop offset="0" stop-color="#FF6200" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#FF6200" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FF6200" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF6200" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#FF6200" stop-opacity="0.10"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" rx="72" fill="url(#bg)" opacity="0.35"/>
+  <rect width="1200" height="900" rx="72" fill="url(#glow)"/>
+
+  <g filter="url(#shadow)">
+    <path d="M330 330 L710 285 L860 395 L480 440 Z" fill="url(#paper)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <path d="M330 330 L485 225 L865 185 L710 285 Z" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <path d="M710 285 L865 185 L1015 295 L860 395 Z" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+
+    <path d="M480 440 L485 225" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <path d="M520 434 L530 248" stroke="#FF6200" stroke-opacity="0.22" stroke-width="3"/>
+
+    <path d="M380 375 L690 340 L770 390 L460 425 Z" fill="url(#band)"/>
+
+    <g font-family="Inter, system-ui, Segoe UI, Roboto, Arial" fill="#ffffff" opacity="0.92">
+      <text x="390" y="378" font-size="20" font-weight="800">OFFSET PRINTED CARTON</text>
+      <text x="390" y="406" font-size="13" font-weight="600" opacity="0.78">4 COLOUR " SHARP REGISTRATION " PREMIUM FINISH</text>
+    </g>
+  </g>
+</svg>
+

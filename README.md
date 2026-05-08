@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Jagannath Packaging Industries Website
 
-## Getting Started
+Production-ready website for **Jagannath Packaging Industries** (Packaging Manufacturer, Silvassa, India).
 
-First, run the development server:
+### Tech stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide icons
+
+### Pages
+
+- `/` Home
+- `/about` About
+- `/products` Products
+- `/quality` Quality
+- `/contact` Contact (lead form, SMTP-ready)
+- `/sitemap.xml` and `/robots.txt`
+
+### Getting started
+
+Install and run:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Configure company details
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Update these values:
 
-## Learn More
+- `src/lib/site.ts`: company phone, email, address, and `NEXT_PUBLIC_SITE_URL`
+- `.env.example` → copy to `.env.local` and set real values
 
-To learn more about Next.js, take a look at the following resources:
+### Lead form email (optional)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The contact form works without SMTP (it will capture leads in server logs).  
+To email inquiries, set SMTP variables in `.env.local`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`
+- `LEAD_TO_EMAIL` (optional)
 
-## Deploy on Vercel
+### Production build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm run start
+```

@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Design system */
+  --primary: #0a2540; /* dark blue */
+  --accent: #ff6200; /* orange */
+  --bg: #f8f9fa; /* light gray */
+  --fg: #1f2937; /* dark gray */
+  --muted: rgba(31, 41, 55, 0.72);
+  --card: #ffffff;
+  --card-border: rgba(31, 41, 55, 0.10);
+  --shadow: 0 18px 50px rgba(10, 37, 64, 0.10);
+  --shadow-hover: 0 22px 70px rgba(10, 37, 64, 0.14);
+
+  /* Ensure these exist at runtime (CTA, rings, etc.) */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+  --color-shadow: var(--shadow);
+  --color-shadow-hover: var(--shadow-hover);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+  --color-shadow: var(--shadow);
+  --color-shadow-hover: var(--shadow-hover);
+  /* Use system UI stack by default to avoid remote font fetch */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: radial-gradient(900px 420px at 15% 10%, rgba(10, 37, 64, 0.08), transparent 55%),
+    radial-gradient(700px 360px at 90% 0%, rgba(255, 98, 0, 0.08), transparent 55%),
+    var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* consistent, premium focus style */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: none;
+}
+
+/* nicer form control rendering */
+input,
+select,
+textarea {
+  accent-color: var(--accent);
+}
+
+::selection {
+  background: rgba(255, 98, 0, 0.18);
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+/* smoother anchors */
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* premium card hover utility */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+.card-hover {
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(31, 41, 55, 0.16);
 }
